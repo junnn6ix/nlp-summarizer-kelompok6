@@ -51,6 +51,7 @@ tokenizer, model_t5 = load_transformer_assets()
 def bersihkan_teks_dasar(teks):
     teks = re.sub(r'http\S+|www\.\S+', '', str(teks))
     teks = re.sub(r'Simak juga\s*:', '', teks, flags=re.IGNORECASE)
+    teks = re.sub(r'Baca juga\s*:[^\n]+', '', teks, flags=re.IGNORECASE)
     teks = re.sub(r'\s+', ' ', teks).strip()
     return teks
 
