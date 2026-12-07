@@ -48,10 +48,25 @@ def load_transformer_assets():
 vectorizer, stemmer, stopwords_id = load_ekstraktif_assets()
 tokenizer, model_t5 = load_transformer_assets()
 
+# def bersihkan_teks_dasar(teks):
+#     teks = re.sub(r'http\S+|www\.\S+', '', str(teks))
+#     teks = re.sub(r'Simak juga\s*:', '', teks, flags=re.IGNORECASE)
+#     teks = re.sub(r'Baca juga\s*:[^\n]+', '', teks, flags=re.IGNORECASE)
+#     teks = re.sub(r'\s+', ' ', teks).strip()
+#     return teks
+
 def bersihkan_teks_dasar(teks):
-    teks = re.sub(r'http\S+|www\.\S+', '', str(teks))
+    teks = str(teks)
+    # 1. Hapus URL
+    teks = re.sub(r'http\S+|www\.\S+', '', teks)
+    # 2. Hapus blok "Baca juga:" beserta baris baru dan judul berita di bawahnya
+    teks = re.sub(r'Baca juga\s*:[\s\n]+[^\n]+', '', teks, flags=re.IGNORECASE)
+    # 3. Hapus footer portal berita seperti "Baca artikel detiknews..." & inisial wartawan "(haf/dhn)"
+    teks = re.sub(r'Baca artikel\s+\w+.*$', '', teks, flags=re.IGNORECASE | re.DOTALL)
+    teks = re.sub(r'\([a-z]{2,4}/[a-z]{2,4}\)\s*$', '', teks, flags=re.IGNORECASE)
+    # 4. Hapus frasa khas BBC Indonesia
     teks = re.sub(r'Simak juga\s*:', '', teks, flags=re.IGNORECASE)
-    teks = re.sub(r'Baca juga\s*:[^\n]+', '', teks, flags=re.IGNORECASE)
+    # 5. Baru rapikan seluruh spasi & enter berlebih menjadi satu spasi
     teks = re.sub(r'\s+', ' ', teks).strip()
     return teks
 
