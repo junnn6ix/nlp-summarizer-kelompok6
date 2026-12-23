@@ -1,3 +1,16 @@
+import gc
+import re
+import joblib
+import nltk
+import numpy as np
+import streamlit as st
+import torch
+from nltk.tokenize import sent_tokenize, word_tokenize
+from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
+from Sastrawi.StopWordRemover.StopWordRemoverFactory import StopWordRemoverFactory
+from sklearn.metrics.pairwise import cosine_similarity
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
 # Konfigurasi halaman Streamlit
 st.set_page_config(
     page_title="Peringkasan Berita Politik Indonesia",
