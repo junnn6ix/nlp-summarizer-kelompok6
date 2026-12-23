@@ -27,7 +27,7 @@ def download_nltk():
 download_nltk()
 
 # Ganti USERNAME_HF_KAMU dengan username Hugging Face yang dipakai saat push_to_hub
-python MODEL_NAME = "junnn6ix/t5-base-politik-indonesia-finetuned"
+MODEL_NAME = "junnn6ix/t5-base-politik-indonesia-finetuned"
 # Jika belum push ke Hugging Face, sementara bisa pakai model awal:
 # MODEL_NAME = "cahya/t5-base-indonesian-summarization-cased"
 
